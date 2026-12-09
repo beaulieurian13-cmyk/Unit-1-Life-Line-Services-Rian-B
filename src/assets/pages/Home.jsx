@@ -4,7 +4,7 @@ const HomePage = () => {
   return (
     <div className="home-page">
       <div className="home-page-title"> 
-        <h2>Your Journey. Your Lifeline. Your Future.</h2>
+        <h2>From the Mud, We Rise. Together, We Walk.</h2>
       <p>
         Life after trauma can be difficult, but you don't have to face it alone.
         Lotus Wolf Foundation was created to help individuals with PTSD find
