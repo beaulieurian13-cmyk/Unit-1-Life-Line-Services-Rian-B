@@ -1,9 +1,14 @@
 import InputErrorMessage from "./InputErrorMessage";
 
-const UploadFile = ({ handleChange, fileUpload, setFileUpload, error }) => {
+const UploadFile = ({ fileUpload, setFileUpload, error }) => {
   const handleFileChange = (event) => {
-    handleChange(event);
-    setFileUpload(true);
+    const chosenFile = event.target.files[0];
+   
+    if (chosenFile && chosenFile.type === "application/pdf") {
+      setFileUpload(chosenFile);
+    } else { 
+      setFileUpload(null);
+    }
   };
 
   return (
