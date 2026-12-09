@@ -5,10 +5,17 @@ import TextArea from "../component/application/form-structure/type/TextArea";
 const AboutPage = ({question, currentQuestion, handleQuestionChange, handleAddQuestion, handleDeleteQuestion}) => {
   return (
     <div className="about-page">
-      <h2>My Story</h2>
-      <div className="about-story">
+      <section className="about-story about-box">
+        <h2>My Story</h2>
+        <div className="story-layout">
+        <img
+          className="founder-photo"
+          src={`${import.meta.env.BASE_URL}founder-photo.jpg`}
+          alt="Founder of Lotus Wolf Foundation"
+        />
+        <div className="story-text">
         <p>
-          Lotus Wolf Foundations was created from a deeply personal experience. I
+          Lotus Wolf Foundation was created from a deeply personal experience. I
           know firsthand what it is like to live with PTSD and how much it can
           affect your everyday life. There were times when having a trained
           service dog could have made my life easier—helping me feel safer, more
@@ -24,20 +31,22 @@ const AboutPage = ({question, currentQuestion, handleQuestionChange, handleAddQu
           feel like they have to face that struggle alone.
         </p>
         <p>
-          That is why I created Lotus Wolf Foundations. My goal is to help make
+          That is why I created Lotus Wolf Foundation. My goal is to help make
           trained service dogs more accessible to people who truly need them and
           to provide support throughout the journey—not just when someone
           receives their dog, but as they learn, grow, and build a life
           together. A service dog is more than a trained animal. For the right
           person, they can become a source of independence, confidence,
-          stability, and hope. Lotus Wolf Foundations exists because I believe
+          stability, and hope. Lotus Wolf Foundation exists because I believe
           everyone who genuinely needs that lifeline deserves the opportunity to
           have one.
         </p>
-      </div>
+        </div>
+        </div>
+      </section>
+   
 
-   // TODO: add two more core values
-
+      <section className="values-box about-box">
       <h2>Core Values</h2>
 
       <ul className="core-values">
@@ -51,7 +60,7 @@ const AboutPage = ({question, currentQuestion, handleQuestionChange, handleAddQu
         <li>
           <h3>Helping Others</h3>
           <p>
-            At the heart of Lotus Wolf Foundations is the desire to make a meaningful
+            At the heart of Lotus Wolf Foundation is the desire to make a meaningful
             difference in people's lives and remind them that they do not have
             to face everything alone.
           </p>
@@ -96,10 +105,27 @@ const AboutPage = ({question, currentQuestion, handleQuestionChange, handleAddQu
             kindness and respect.
           </p>
         </li>
+        <li>
+          <h3>Hope</h3>
+          <p>
+            Like the lotus rising from the mud, we believe recovery is
+            possible. Every step forward, no matter how small, is worth
+            celebrating.
+          </p>
+        </li>
+        <li>
+          <h3>Pack</h3>
+          <p>
+            No one should walk alone. Our clients, dogs, trainers, volunteers,
+            and supporters form a pack that stands together long after a dog is
+            placed.
+          </p>
+        </li>
       </ul>
-<section className="question-section">
+      </section>
+<section className="question-section about-box">
     <h2>Ask Any Questions You May Have</h2>
-    <div className="queston-input-side">
+    <div className="question-input-side">
         <TextArea
         id="questionInput"
         label="Question:"

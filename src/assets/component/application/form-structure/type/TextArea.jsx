@@ -1,17 +1,22 @@
-const TextArea = ({ id, label, value, required, handleChange }) => {
+import InputErrorMessage from "../InputErrorMessage";
+
+// "full" makes text areas stretch across both columns
+const TextArea = ({ id, label, value, required, handleChange, error }) => {
   return (
-    <>
+    <div className="form-field full">
       <label htmlFor={id}>
         {label}
-        {required && "*"}
+        {required && <span className="required">*</span>}
       </label>
-      <textarea id={id} 
-      value={value} 
-      required={required}
-      onChange={handleChange} 
-      rows={4} 
+      <textarea
+        id={id}
+        value={value}
+        required={required}
+        onChange={handleChange}
+        rows={4}
       />
-    </>
+      <InputErrorMessage hasError={!!error} msg={error} />
+    </div>
   );
 };
 

@@ -1,4 +1,3 @@
-import InputErrorMessage from "../form-structure/InputErrorMessage";
 import FormSection from "../form-structure/styling/FormSection";
 import Radio from "../form-structure/type/Radio";
 import TextArea from "../form-structure/type/TextArea";
@@ -20,11 +19,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.ownedDog}
             required
             handleChange={handleChange}
-          />          
-          <InputErrorMessage       
-           hasError={!!fieldErrors.ownedDog} 
-           msg={fieldErrors.ownedDog}
-           />
+            error={fieldErrors.ownedDog}
+          />
           <Radio
             id="dailyCare"
             name="dailyCare"
@@ -33,11 +29,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.dailyCare}
             required
             handleChange={handleChange}
+            error={fieldErrors.dailyCare}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.dailyCare} 
-           msg={fieldErrors.dailyCare}
-           />
           <Radio
             id="participateTraining"
             name="participateTraining"
@@ -46,11 +39,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.participateTraining}
             required
             handleChange={handleChange}
-            />              
-           <InputErrorMessage 
-           hasError={!!fieldErrors.participateTraining} 
-           msg={fieldErrors.participateTraining}
-           />
+              error={fieldErrors.participateTraining}
+            />
           <Radio
             id="commitment"
             name="commitment"
@@ -59,11 +49,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.commitment}
             required
             handleChange={handleChange}
+            error={fieldErrors.commitment}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.commitment} 
-           msg={fieldErrors.commitment}
-           />
           <Radio
             id="understandingCommitment"
             name="understandingCommitment"
@@ -72,11 +59,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.understandingCommitment}
             required
             handleChange={handleChange}
+            error={fieldErrors.understandingCommitment}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.understandingCommitment} 
-           msg={fieldErrors.understandingCommitment}
-           />
           <Radio
             id="homeCommitment"
             name="homeCommitment"
@@ -85,11 +69,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.homeCommitment}
             required
             handleChange={handleChange}
+            error={fieldErrors.homeCommitment}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.homeCommitment} 
-           msg={fieldErrors.homeCommitment}
-           />
           <Radio
             id="dogCare"
             name="dogCare"
@@ -98,11 +79,8 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.dogCare}
             required
             handleChange={handleChange}
+            error={fieldErrors.dogCare}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.dogCare} 
-           msg={fieldErrors.dogCare}
-           />
           <Radio
             id="householdSupport"
             name="householdSupport"
@@ -111,24 +89,18 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
             value={formData.householdSupport}
             required
             handleChange={handleChange}
+            error={fieldErrors.householdSupport}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.householdSupport} 
-           msg={fieldErrors.householdSupport}
-           />
           <Radio
-            id="rulefollowing"
-            name="rulefollowing"
+            id="ruleFollowing"
+            name="ruleFollowing"
             label="Are you willing to follow rules regarding your service dog's behavior, health, safety, and public access?"
             options={["Yes", "No"]}
-            value={formData.rulefollowing}
+            value={formData.ruleFollowing}
             required  
             handleChange={handleChange}
+            error={fieldErrors.ruleFollowing}
           />
-          <InputErrorMessage 
-           hasError={!!fieldErrors.rulefollowing} 
-           msg={fieldErrors.rulefollowing}
-           />
         </FormSection>
 
       <FormSection
@@ -141,35 +113,24 @@ const ServiceDogReadiness = ({ formData, handleChange, fieldErrors }) => {
           value={formData.biggestChallenge}
           required
           handleChange={handleChange}
+          error={fieldErrors.biggestChallenge}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.biggestChallenge} 
-         msg={fieldErrors.biggestChallenge}
-         />
-        <br></br>
         <TextArea
-          id="succeccfulSupport"
+          id="successfulSupport"
           label="What support do you think you will need to be successful with your service dog?"
-          value={formData.succeccfulSupport}
+          value={formData.successfulSupport}
           required
           handleChange={handleChange}
+          error={fieldErrors.successfulSupport}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.succeccfulSupport} 
-         msg={fieldErrors.succeccfulSupport}
-         />
-        <br></br>
         <TextArea
           id="receiveReady"
           label="Why do you feel you are ready to receive a service dog at this point in your journey?"
           value={formData.receiveReady}
           required
           handleChange={handleChange}
+          error={fieldErrors.receiveReady}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.receiveReady} 
-         msg={fieldErrors.receiveReady}
-         />
       </FormSection>
     </div>
   );

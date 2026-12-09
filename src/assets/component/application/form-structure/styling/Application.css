@@ -1,271 +1,102 @@
+/* ===== Application form ===== */
+
 .application-form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 800px;
+  max-width: 1100px;          /* wide enough for two columns */
   margin: 0 auto;
   padding: 20px;
 }
 
-
-.applicant-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background-color: #250566f1;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(205, 7, 7, 0.1);
-}
-
-.service-dog-readiness {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center; 
-  padding: 20px;
-  background-color: #250566f1;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-label {
-  font-weight: bold; ;
-  text-align: center;
-  margin-bottom: 5px;
-}
-
-input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-textarea {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.radio-options input[type="radio"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.radio-options label {
-    display: inline-block;
-    padding: 10px 20px;
-    border: 2px solid #bf6211;
-    border-radius: 6px;
-    color: #bf6211;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.radio-options input[type="radio"]:checked + label {
-    background-color: #bf6211;
-    color: #ffffff;
-}
-
-.radio-options input[type="radio"]:hover + label {
-    background-color: rgba(191, 98, 17, 0.15);
-}
-
-.radio-options {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
-    margin-bottom: 12px;
-}
-
-.error-message {
-  color: rgb(236, 181, 148);
-  font-size: 14px;
-  margin-top: 4px;
-  margin-bottom: 10px;
-}
-
-.error-message {
-    animation: slideDown 0.15s ease;
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-button {
-  padding: 10px 20px;
-  background-color: #450ae7;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  align-items: center;
-  text-align: center;
-}
-
-/* .application-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
+/* wrappers from the step components: no color of their own now */
 .applicant-info,
 .service-dog-readiness {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-label {
   display: block;
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 6px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  font: inherit;
-  color: #1a1a1a;
-  background: #faf7f5;
-  border: 1px solid transparent;
-  border-radius: 8px;
-}
-input:focus, textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(191, 98, 17, 0.35);
-}
-textarea { min-height: 120px; resize: vertical; }
-
-/* Radio pills */
-/* .radio-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 4px 0 16px;
-}
-.radio-options input[type="radio"] {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-.radio-options label {
-  display: inline-block;
-  margin: 0;
-  padding: 10px 18px;
-  border: 1.5px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent-text);
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.2s, color 0.2s;
-}
-.radio-options input[type="radio"]:hover + label { background: rgba(191, 98, 17, 0.18); }
-.radio-options input[type="radio"]:checked + label { background: var(--accent); color: #fff; }
-.radio-options input[type="radio"]:focus-visible + label { outline: 3px solid rgba(240, 160, 96, 0.6); outline-offset: 2px; }
-
-.error-message {
-  color: var(--error);
-  font-size: 14px;
-  margin: -8px 0 12px;
-  animation: slideDown 0.15s ease;
-}
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-button {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 24px;
-  font: inherit;
-  font-weight: 600;
-  color: #fff;
-  background: var(--primary);
+/* ---- The orange card (every FormSection) ---- */
+.form-section {
+  background-color: var(--orange-card);
+  color: #ffffff;
   border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin: 0 0 24px;
+  min-width: 0;
 }
-button:hover { background: #5a2bf0; }
-button:active { transform: translateY(1px); }
-button:focus-visible { outline: 3px solid rgba(240, 160, 96, 0.6); outline-offset: 2px; }
 
-@media (min-width: 640px) {
-  .applicant-info, .service-dog-readiness { padding: 32px; }
-  button { width: auto; }
-} */ 
+.form-section h3 {
+  color: #ffffff;
+  text-align: left;
+  margin-bottom: 12px;
+}
 
-/* .application-form {
+/* ---- Two columns ---- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+}
+
+/* intro text, text areas and the upload span both columns */
+.form-grid > p,
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
 }
 
-.applicant-info,
-.service-dog-readiness {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background-color: #250566f1;
-  border-radius: 10px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-label {
+/* question text for inputs, text areas and radio groups */
+.form-field > label,
+.form-field .question {
   font-weight: bold;
-  text-align: center;
-  margin-bottom: 5px;
+  text-align: left;
+  margin: 0 0 6px;
+  color: #ffffff;
+}
+
+/* the * on required fields: white star in a dark purple circle so it stands out */
+.required {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: middle;
 }
 
 input,
 textarea {
   width: 100%;
   padding: 10px;
-  margin-bottom: 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  margin-bottom: 6px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-dark);
+  font: inherit;
 }
 
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--purple-dark);
+}
+
+/* ---- Radio buttons as pills: white, dark purple when picked ---- */
 .radio-options {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
 .radio-options input[type="radio"] {
@@ -277,29 +108,41 @@ textarea {
 
 .radio-options label {
   display: inline-block;
-  padding: 10px 20px;
-  border: 2px solid #bf6211;
+  padding: 8px 18px;
+  background-color: #ffffff;
+  border: 2px solid var(--purple-dark);
   border-radius: 6px;
-  color: #bf6211;
+  color: var(--purple-dark);
   cursor: pointer;
   font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.radio-options label:hover {
+  background-color: var(--purple-light);
+}
+
 .radio-options input[type="radio"]:checked + label {
-  background-color: #bf6211;
+  background-color: var(--purple-dark);
   color: #ffffff;
 }
 
-.radio-options input[type="radio"]:hover + label {
-  background-color: rgba(191, 98, 17, 0.15);
+/* keyboard users can see which pill they're on */
+.radio-options input[type="radio"]:focus-visible + label {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
+/* ---- Error messages: white on dark purple so they're readable on orange ---- */
 .error-message {
-  color: rgb(236, 181, 148);
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--purple-dark);
+  color: #ffffff;
   font-size: 14px;
-  margin-top: 4px;
-  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin: 0 0 10px;
   animation: slideDown 0.15s ease;
 }
 
@@ -314,11 +157,43 @@ textarea {
   }
 }
 
+/* ---- Buttons ---- */
 button {
-  padding: 10px 20px;
-  background-color: #450ae7;
-  color: white;
+  padding: 10px 24px;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-weight: 700;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
-} */
+}
+
+button:hover {
+  background-color: var(--purple);
+}
+
+/* Back on the left, Next/Submit on the right */
+.button-container {
+  display: flex;
+  gap: 12px;
+}
+
+.button-container button:last-child {
+  margin-left: auto;
+}
+
+/* ---- Phones: back to one column ---- */
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-form {
+    padding: 0;
+  }
+
+  .form-section {
+    padding: 20px 16px;
+  }
+}
+

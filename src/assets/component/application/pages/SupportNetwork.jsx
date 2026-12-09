@@ -1,4 +1,3 @@
-import InputErrorMessage from "../form-structure/InputErrorMessage";
 import Input from "../form-structure/type/Input";
 import Radio from "../form-structure/type/Radio";
 import FormSection from "../form-structure/styling/FormSection";
@@ -9,7 +8,7 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
     
     <FormSection
       title="Support Network"
-      className="SupportNetworkPage">
+      classes="SupportNetworkPage">
       
       <p>Please provide information about your support network:</p>
    
@@ -27,11 +26,8 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           value={formData.liveWith}
           required
           handleChange={handleChange}
+          error={fieldErrors.liveWith}
         />
-        <InputErrorMessage
-         hasError={!!fieldErrors.liveWith} 
-         msg={fieldErrors.liveWith}
-         />
         <Radio
           id="stableLiving"
           name="stableLiving"
@@ -40,14 +36,11 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           value={formData.stableLiving}
           required
           handleChange={handleChange}
-        /> 
-        <InputErrorMessage
-         hasError={!!fieldErrors.stableLiving} 
-         msg={fieldErrors.stableLiving}
-         />
+          error={fieldErrors.stableLiving}
+        />
         </FormSection>
         
-        <FormSection>       
+        <FormSection title="Emergency Contact">       
         <Input
           id="emergencyName"
           label="Emergency Contact Name"
@@ -55,11 +48,8 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           value={formData.emergencyName}
           required
           handleChange={handleChange}
+          error={fieldErrors.emergencyName}
         />
-        <InputErrorMessage
-         hasError={!!fieldErrors.emergencyName}
-         msg={fieldErrors.emergencyName}
-         />
         <Input
           id="emergencyPhone"
           label="Emergency Contact Phone Number"
@@ -67,11 +57,8 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           value={formData.emergencyPhone}
           required
           handleChange={handleChange}
-        />       
-        <InputErrorMessage
-         hasError={!!fieldErrors.emergencyPhone}
-         msg={fieldErrors.emergencyPhone}
-         />
+          error={fieldErrors.emergencyPhone}
+        />
      
     </FormSection>
     </>

@@ -1,4 +1,3 @@
-import InputErrorMessage from "../form-structure/InputErrorMessage";
 import FormSection from "../form-structure/styling/FormSection";
 import Input from "../form-structure/type/Input";
 import Radio from "../form-structure/type/Radio";
@@ -11,23 +10,17 @@ const TherapistInfo = ({ formData, handleChange, fileUpload, setFileUpload, fiel
      title="Therapist History">
 
       <p>Please provide information about your therapist:</p>
-
-      <fieldset className="radio-group">
         <Radio
           id="hasTherapist"
           name="hasTherapist"
-          label="Have you been going consistently(2 or more time a month) to a trauma therapist for over a year?"
+          label="Have you been going consistently (2 or more times a month) to a trauma therapist for over a year?"
           options={["Yes", "No"]}
-          value={formData.hasTherapist}  
+          value={formData.hasTherapist}
+          fullWidth
           required   
           handleChange={handleChange}
+          error={fieldErrors.hasTherapist}
         />
-        <InputErrorMessage
-         hasError={!!fieldErrors.hasTherapist}
-         msg={fieldErrors.hasTherapist}
-         />
-      </fieldset>
-      <fieldset>
         <Input
           id="therapistName"
           label="Therapist Name"
@@ -35,11 +28,8 @@ const TherapistInfo = ({ formData, handleChange, fileUpload, setFileUpload, fiel
           value={formData.therapistName}
           required
           handleChange={handleChange}
+          error={fieldErrors.therapistName}
         />
-        <InputErrorMessage
-         hasError={!!fieldErrors.therapistName}
-         msg={fieldErrors.therapistName}
-         />
         <Input
           id="therapistPhone"
           label="Therapist Phone Number"
@@ -47,21 +37,14 @@ const TherapistInfo = ({ formData, handleChange, fileUpload, setFileUpload, fiel
           value={formData.therapistPhone}
           required
           handleChange={handleChange}
+          error={fieldErrors.therapistPhone}
         />
-        <InputErrorMessage
-         hasError={!!fieldErrors.therapistPhone}
-         msg={fieldErrors.therapistPhone}
-         />
-      </fieldset>
       <UploadFile 
        handleChange={handleChange} 
        fileUpload={fileUpload}
        setFileUpload={setFileUpload}
+         error={fieldErrors.therapistLetter}
        />
-       <InputErrorMessage
-        hasError={!!fieldErrors.therapistLetter}
-        msg={fieldErrors.therapistLetter}
-      />
     </FormSection>
   );
 };
