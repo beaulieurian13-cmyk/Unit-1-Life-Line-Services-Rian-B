@@ -7,7 +7,7 @@ import { useState } from "react";
 
 
 const blankFormData = {
-  //applicantinfo
+  //applicantInfo
   firstName: "",
   lastName: "",
   preferredName: "",
@@ -29,9 +29,9 @@ const blankFormData = {
   homeCommitment: "",
   dogCare: "",
   householdSupport: "",
-  rulefollowing: "",
+  ruleFollowing: "",
   biggestChallenge: "",
-  succeccfulSupport: "",
+  successfulSupport: "",
   receiveReady: "",
 
   //supportNetwork
@@ -39,7 +39,7 @@ const blankFormData = {
   stableLiving: "",
   emergencyName: "",
   emergencyPhone: "",
-  //theripistinfo
+  //therapistInfo
   hasTherapist: "",
   therapistName: "",
   therapistPhone: "",
@@ -66,9 +66,9 @@ const stepFields = {
     "homeCommitment",
     "dogCare",
     "householdSupport",
-    "rulefollowing",
+    "ruleFollowing",
     "biggestChallenge",
-    "succeccfulSupport",
+    "successfulSupport",
     "receiveReady",
   ],
 
@@ -94,7 +94,7 @@ const Application = () => {
   const isValidZip = (value) => /^\d{5}$/.test(value.trim());
 
   const phoneFields = ["phone", "therapistPhone", "emergencyPhone"];
-  const shortAnswerFields = ["biggestChallenge", "succeccfulSupport", "receiveReady"];
+  const shortAnswerFields = ["biggestChallenge", "successfulSupport", "receiveReady"];
 
 const getStepErrors = (step) => {
     const errors = {};
@@ -108,7 +108,7 @@ const getStepErrors = (step) => {
         }
 
         if (phoneFields.includes(field) && !isValidPhone(value)) {
-            errors[field] = "Please enter a valid phone number (e.g. 618-920-1742)";
+            errors[field] = "Please enter a valid phone number (e.g. 618-920-5555)";
             return;
         }
 
