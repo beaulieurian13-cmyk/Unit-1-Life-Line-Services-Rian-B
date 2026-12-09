@@ -1,6 +1,6 @@
 import InputErrorMessage from "../InputErrorMessage";
 
-// "full" makes text areas stretch across both columns
+// "full" spans both grid columns
 const TextArea = ({ id, label, value, required, handleChange, error }) => {
   return (
     <div className="form-field full">

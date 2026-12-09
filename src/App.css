@@ -1,25 +1,17 @@
-
- :root {
+:root {
   /* Purples */
-  --purple-dark: #2a1454;    /* header, footer, dark buttons */
-  --purple: #6a2fb8;         /* links, accents, active nav underline */
-  --purple-light: #e6dcf5;   /* page background */
-  --purple-panel: #d6c7ee;   /* story box, question section, dark panels */
-  --text-dark: #1e1240;      /* headings and body text */
+  --purple-dark: #2a1454;   /* header, footer, buttons */
+  --purple: #6a2fb8;        /* hover states */
+  --purple-light: #e6dcf5;  /* page background */
+  --purple-panel: #d6c7ee;  /* content panels */
+  --text-dark: #1e1240;     /* body text */
 
-  /* Oranges */
-  /* ONE brand orange: change it here and it changes everywhere */
+  /* Brand orange: change --orange to update it everywhere */
   --orange: #b5521c;
   --orange-card: var(--orange);
-  --orange-button: var(--orange);  /* header title, 988 number */
+  --orange-button: var(--orange);
   --orange-hover: var(--orange);
 }
-
-body {
-  background-color: var(--purple-light);
-  color: var(--text-dark);
-}
-
 
 * {
   box-sizing: border-box;
@@ -30,18 +22,21 @@ body {
   padding: 0;
   font-family: "DM Sans", sans-serif;
   background-color: var(--purple-light);
+  color: var(--text-dark);
 }
 
 main {
-  background-color: var(--purple-panel);
-  color: var(--text-dark);
   flex: 1;
   width: calc(100% - 48px);
   max-width: 1400px;
   margin: 24px auto;
+  padding: 24px;
+  background-color: var(--purple-panel);
+  color: var(--text-dark);
   border-radius: 12px;
 }
 
+/* ===== Headings ===== */
 h1,
 h2,
 h3,
@@ -57,14 +52,13 @@ h4 {
 
 h1 {
   font-family: "Cinzel", serif;
+  font-size: 45px;
+  color: var(--orange-button);
   -webkit-text-stroke: 1px #ffffff;
-  paint-order: stroke fill;   /* draws the outline behind the orange so letters stay full */
-  /* soft white + lavender glow behind the letters */
+  paint-order: stroke fill; /* outline behind the letters so they stay full */
   text-shadow:
     0 0 6px rgba(255, 255, 255, 0.45),
     0 0 16px rgba(201, 182, 239, 0.6);
-  font-size: 45px;
-  color: var(--orange-button);
 }
 
 h2 {
@@ -72,19 +66,25 @@ h2 {
   color: var(--purple-dark);
 }
 
-main {
-  padding: 24px;
-}
-
 h3 {
   color: var(--purple-dark);
 }
+h1,h2, h3 { font-weight: bold; }
 
-/* text on orange cards is white */
+/* White text on orange cards */
 .home-page-text,
 .home-page-text h3,
 .core-values li,
 .core-values li h3,
 .question-list-side li {
   color: #ffffff;
+}
+
+/* ===== Media queries ===== */
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+    padding: 12px;
+  }
 }

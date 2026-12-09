@@ -1,18 +1,17 @@
 /* ===== Application form ===== */
 
 .application-form {
-  max-width: 1100px;          /* wide enough for two columns */
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
 
-/* wrappers from the step components: no color of their own now */
 .applicant-info,
 .service-dog-readiness {
   display: block;
 }
 
-/* ---- The orange card (every FormSection) ---- */
+/* ===== Form cards ===== */
 .form-section {
   background-color: var(--orange-card);
   color: #ffffff;
@@ -29,14 +28,14 @@
   margin-bottom: 12px;
 }
 
-/* ---- Two columns ---- */
+/* ===== Two-column grid ===== */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px 32px;
 }
 
-/* intro text, text areas and the upload span both columns */
+/* Full-width rows: intro text, text areas, file upload */
 .form-grid > p,
 .form-field.full {
   grid-column: 1 / -1;
@@ -47,7 +46,6 @@
   flex-direction: column;
 }
 
-/* question text for inputs, text areas and radio groups */
 .form-field > label,
 .form-field .question {
   font-weight: bold;
@@ -56,7 +54,7 @@
   color: #ffffff;
 }
 
-/* the * on required fields: white star in a dark purple circle so it stands out */
+/* ===== Required marker ===== */
 .required {
   display: inline-flex;
   align-items: center;
@@ -73,6 +71,7 @@
   vertical-align: middle;
 }
 
+/* ===== Inputs ===== */
 input,
 textarea {
   width: 100%;
@@ -91,7 +90,7 @@ textarea:focus {
   border-color: var(--purple-dark);
 }
 
-/* ---- Radio buttons as pills: white, dark purple when picked ---- */
+/* ===== Radio pills ===== */
 .radio-options {
   display: flex;
   flex-wrap: wrap;
@@ -127,13 +126,13 @@ textarea:focus {
   color: #ffffff;
 }
 
-/* keyboard users can see which pill they're on */
+/* Keyboard focus */
 .radio-options input[type="radio"]:focus-visible + label {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
 
-/* ---- Error messages: white on dark purple so they're readable on orange ---- */
+/* ===== Error messages ===== */
 .error-message {
   display: inline-block;
   align-self: flex-start;
@@ -157,7 +156,7 @@ textarea:focus {
   }
 }
 
-/* ---- Buttons ---- */
+/* ===== Buttons ===== */
 button {
   padding: 10px 24px;
   background-color: var(--purple-dark);
@@ -172,7 +171,6 @@ button:hover {
   background-color: var(--purple);
 }
 
-/* Back on the left, Next/Submit on the right */
 .button-container {
   display: flex;
   gap: 12px;
@@ -182,7 +180,9 @@ button:hover {
   margin-left: auto;
 }
 
-/* ---- Phones: back to one column ---- */
+/* ===== Media queries ===== */
+
+/* Phones: one column */
 @media (max-width: 700px) {
   .form-grid {
     grid-template-columns: 1fr;

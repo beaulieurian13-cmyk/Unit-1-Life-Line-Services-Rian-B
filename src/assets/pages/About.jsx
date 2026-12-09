@@ -1,5 +1,6 @@
 import Button from "../component/application/form-structure/FormButton";
 import TextArea from "../component/application/form-structure/type/TextArea";
+import "./About.css";
 
 
 const AboutPage = ({question, currentQuestion, handleQuestionChange, handleAddQuestion, handleDeleteQuestion}) => {
