@@ -80,9 +80,9 @@ const stepFields = {
 const Application = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({ ...blankFormData });
-  const [fileUpload, setFileUpload] = useState(false);
+  const [fileUpload, setFileUpload] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
-
+  
  
 
   const isBlank = (value) => typeof value === "string" && value.trim() === "";
@@ -133,7 +133,7 @@ const getStepErrors = (step) => {
     });
 
     if (step === 3 && !fileUpload) {
-        errors.therapistLetter = "Please upload a letter from your therapist";
+        errors.therapistLetter = "Please upload a pdf of a letter from your therapist";
     }
 
     return errors;
@@ -166,7 +166,7 @@ const getStepErrors = (step) => {
     if (Object.keys(errors).length === 0) {
         setFieldErrors({});
         setFormData(blankFormData);
-        setFileUpload(false);
+        setFileUpload(null);
         setCurrentStep(0);
     } else {
         setFieldErrors(errors);
