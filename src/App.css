@@ -1,187 +1,25 @@
-/* #root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 
+ :root {
+  /* Purples */
+  --purple-dark: #2a1454;    /* header, footer, dark buttons */
+  --purple: #6a2fb8;         /* links, accents, active nav underline */
+  --purple-light: #e6dcf5;   /* page background */
+  --purple-panel: #d6c7ee;   /* story box, question section, dark panels */
+  --text-dark: #1e1240;      /* headings and body text */
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-   font-family: "Short Stack", cursive;
-  background-color: #782a09f1;
-}
-
-main {
-  background-color: #250566f1;
-  color:darkorange;
-  margin: 0 auto;
-  flex:1;
-}
-h1,
-h2,
-h3, 
-h4 {
-
-  font-family: 'Ranchers', sans-serif;
-  font-weight: normal;
-  font-size: 24px;
-  font-style: normal;
-  align-items: center;
-  text-align: center;
-  margin: 0;
-  padding: 0;
-}
-h1 {
-  font-size: 45px;
-  color: rgb(191, 67, 6);
-}
-h2 {
-  font-size: 30px;
-  color:rgb(241, 233, 229);
-  align-items: center;
-  text-align: center;
-} */
-
-
-/* :root {
-  --page: #782a09;
-  --surface: #250566;
-  --border: rgba(255, 255, 255, 0.14);
-  --accent: #bf6211;
-  --accent-text: #f0a060;
-  --text: #f1e9e5;
-  --muted: #cfc3d9;
-  --error: #f2b894;
-  --primary: #450ae7;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-heading: "Fraunces", Georgia, serif;
-} */
-
-/* :root {
---page: #3d1506;
---surface: #250566;
---border: rgba(255, 255, 255, 0.12);
---accent: #bf6211;
---accent-text: #f0a060;
---text: #f1e9e5;
---muted: #cfc3d9;
---error: #f2b894;
---primary: #450ae7;
-}
-; */
-
-/* :root {
-  --page: #12082b;
---surface: #1f1050;
---border: rgba(255, 255, 255, 0.12);
---accent: #d9822b;
---accent-text: #f0a060;
---text: #f1e9e5;
---muted: #cfc3d9;
---error: #f2b894;
---primary: #6d3df5;
-}
-
-* { box-sizing: border-box; }
-
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  /* Oranges */
+  /* ONE brand orange: change it here and it changes everywhere */
+  --orange: #b5521c;
+  --orange-card: var(--orange);
+  --orange-button: var(--orange);  /* header title, 988 number */
+  --orange-hover: var(--orange);
 }
 
 body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--page);
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--purple-light);
+  color: var(--text-dark);
 }
 
-main {
-  flex: 1;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 16px 48px;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 0 0 12px;
-  text-align: left;
-}
-h1 { font-size: clamp(28px, 6vw, 40px); color: var(--text); }
-h2 { font-size: clamp(22px, 4.5vw, 28px); color: var(--accent-text); }
-h3, h4 { font-size: 18px; color: var(--text); }
-
-@media (min-width: 640px) {
-  main { padding: 48px 24px 64px; }
-}
- */
-
-
- /* #root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: "Short Stack", cursive;
-  background-color: #782a09f1;
-}
-
-main {
-  background-color: #250566f1;
-  color: darkorange;
-  margin: 0 auto;
-  flex: 1;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: 'Ranchers', sans-serif;
-  font-weight: normal;
-  font-size: 24px;
-  font-style: normal;
-  text-align: center;
-  margin: 0;
-  padding: 0;
-}
-
-h1 {
-  font-size: 45px;
-  color: rgb(191, 67, 6);
-}
-
-h2 {
-  font-size: 30px;
-  color: rgb(241, 233, 229);
-} */
-
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 
 * {
   box-sizing: border-box;
@@ -191,12 +29,12 @@ body {
   margin: 0;
   padding: 0;
   font-family: "DM Sans", sans-serif;
-  background-color: #782a09f1;
+  background-color: var(--purple-light);
 }
 
 main {
-  background-color: #250566f1;
-  color: darkorange;
+  background-color: var(--purple-panel);
+  color: var(--text-dark);
   flex: 1;
   width: calc(100% - 48px);
   max-width: 1400px;
@@ -218,12 +56,35 @@ h4 {
 }
 
 h1 {
-  font-family: "Uncial Antiqua", system-ui;
+  font-family: "Cinzel", serif;
+  -webkit-text-stroke: 1px #ffffff;
+  paint-order: stroke fill;   /* draws the outline behind the orange so letters stay full */
+  /* soft white + lavender glow behind the letters */
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.45),
+    0 0 16px rgba(201, 182, 239, 0.6);
   font-size: 45px;
-  color: rgb(191, 67, 6);
+  color: var(--orange-button);
 }
 
 h2 {
   font-size: 30px;
-  color: rgb(241, 233, 229);
+  color: var(--purple-dark);
+}
+
+main {
+  padding: 24px;
+}
+
+h3 {
+  color: var(--purple-dark);
+}
+
+/* text on orange cards is white */
+.home-page-text,
+.home-page-text h3,
+.core-values li,
+.core-values li h3,
+.question-list-side li {
+  color: #ffffff;
 }
