@@ -1,7 +1,6 @@
 import InputErrorMessage from "../InputErrorMessage";
 
-// One complete field: label + input + error message, wrapped in a div
-// so the whole field can sit in one column of the form grid.
+// .form-field keeps the label, input and error together in one grid cell
 const Input = ({ id, label, type, value, min, required, handleChange, error }) => {
   return (
     <div className="form-field">
