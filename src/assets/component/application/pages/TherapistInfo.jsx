@@ -40,10 +40,9 @@ const TherapistInfo = ({ formData, handleChange, fileUpload, setFileUpload, fiel
           error={fieldErrors.therapistPhone}
         />
       <UploadFile 
-       handleChange={handleChange} 
        fileUpload={fileUpload}
        setFileUpload={setFileUpload}
-         error={fieldErrors.therapistLetter}
+       error={fieldErrors.therapistLetter}
        />
     </FormSection>
   );
