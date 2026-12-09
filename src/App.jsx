@@ -5,7 +5,6 @@ import HomePage from "./assets/pages/Home.jsx";
 import AboutPage from "./assets/pages/About.jsx";
 import Application from "./assets/pages/Application.jsx";
 import { Routes, Route, Navigate, } from "react-router";
-import "./App.css";
 import "./index.css";
 
 function App() {
