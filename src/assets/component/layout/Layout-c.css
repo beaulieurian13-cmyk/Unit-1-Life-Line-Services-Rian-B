@@ -1,3 +1,4 @@
+
 .nav-menu {
   list-style: none;
   display: flex;
@@ -8,7 +9,7 @@
 }
 
 .link {
-  color: #bf6211;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
   padding: 6px 4px;
@@ -24,16 +25,16 @@
 }
 
 .link.active {
-  border-bottom: 2px solid #1919d3;
+  border-bottom: 2px solid var(--orange);
   font-weight: 800;
 }
 
 header,
 footer {
-  background-color: #6106acd3;
+  background-color: var(--purple-dark);
   text-align: center;
   padding: auto;
-  color: #5904046c;
+  color: #ffffff;
 }
 
 .Header {
@@ -53,8 +54,8 @@ footer {
 .header-branding img {
   position: absolute;
   right: 20px;
-  width: 80px;
-  height: 80px;
+  width: 115px;
+  height: 115px;
   object-fit: cover;
 }
 
@@ -105,7 +106,7 @@ footer {
 .home-page-text {
   flex: 2;
   padding: 25px;
-  background-color: #d46415ae;
+  background-color: var(--orange-card);
   border-radius: 12px;
 }
 
@@ -118,15 +119,16 @@ footer {
 .home-page-text a {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #f57c00;
-  color: rgb(28, 5, 154);
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-weight: 700;
   text-decoration: none;
   border-radius: 5px;
   
 }
 
 .home-page-text a:hover {
-  background-color: #d96800;
+  background-color: var(--purple);
 }
 .about-page {
     padding: 30px;
@@ -141,7 +143,7 @@ footer {
 }
 
 .about-story {
-    background-color: var(--color-bg-dark, #250566f1);
+    background-color: var(--purple-panel);
     border-radius: 12px;
     padding: 25px;
     margin-bottom: 40px;
@@ -162,7 +164,7 @@ footer {
 }
 
 .core-values li {
-    background-color: #d46415ae;
+    background-color: var(--orange-card);
     border-radius: 12px;
     padding: 20px;
 }
@@ -172,7 +174,7 @@ footer {
 }
 
 .question-section {
-    background-color: var(--color-bg-dark, #250566f1);
+    background-color: var(--purple-panel);
     border-radius: 12px;
     padding: 25px;
     display: flex;
@@ -196,8 +198,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #d46415ae;
-    padding: 10px 15px;
+    background-color: var(--orange-card);
     border-radius: 8px;
     margin-bottom: 10px;
 }
@@ -235,6 +236,7 @@ footer {
     top: 50%;
     transform: translateY(-50%);
     padding: 0;
+    z-index: 1; /* keep nav above .header-branding so links are clickable */
   }
 
   .header-branding {
@@ -248,3 +250,313 @@ footer {
     right: 30px;
   }
 }
+
+/* ===== Footer: contact | 988 | logo (stacks on phones) ===== */
+.Footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 32px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 16px;
+  text-align: left;
+}
+
+.Footer h2 {
+  font-size: 24px;
+  color: #ffffff;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.Footer > div {
+  min-width: 0;            /* lets grid columns shrink on small screens */
+}
+
+.Footer p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere; /* long email addresses wrap instead of overflowing */
+}
+
+.Footer a {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.footer-crisis {
+  border-left: 3px solid var(--orange);
+  padding-left: 24px;
+}
+
+.crisis-number {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.crisis-number a {
+  color: var(--orange-button);
+}
+
+.footer-logo img {
+  width: 115px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.copyright {
+  font-size: 14px;
+  margin-top: 14px;
+  opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+  .Footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .Footer h2 {
+    text-align: center;
+  }
+
+  .footer-crisis {
+    border-left: none;
+    border-top: 3px solid var(--orange);
+    padding: 16px 0 0;
+  }
+
+  .footer-logo {
+    justify-self: center;
+  }
+}
+
+/* ===== About page: each section in its own box ===== */
+
+/* remove the shared purple backdrop, but only on the About page */
+main:has(.about-page) {
+  background-color: transparent;
+}
+
+.about-page {
+  max-width: 1100px;
+}
+
+.about-box {
+  background-color: var(--purple-panel);
+  border-radius: 14px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 6px 18px rgba(42, 20, 84, 0.15);
+}
+
+.about-box h2 {
+  margin-bottom: 20px;
+}
+
+/* the questions heading sits on its own line above the two sides */
+.question-section h2 {
+  flex-basis: 100%;
+}
+
+/* the question box is light purple, so its label needs dark text
+   (the form's labels are white because they sit on orange) */
+.question-section .form-field > label {
+  color: var(--text-dark);
+}
+
+/* ===== Phones: less padding so boxes aren't squeezed,
+   and the header logo sits next to the name instead of on top of it ===== */
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+    padding: 12px;
+  }
+
+  .about-page {
+    padding: 0;
+  }
+
+  .about-box {
+    padding: 20px 16px;
+  }
+
+  .header-branding {
+    gap: 12px;
+    padding: 10px 12px 16px;
+  }
+
+  .header-branding h1 {
+    font-size: 30px;
+  }
+
+  .header-branding img {
+    position: static;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ===== 9 core values: 3 x 3 on desktop, 2 across on tablets, 1 on phones ===== */
+.core-values {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .core-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .core-values {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Home page: bigger, more spaced-out text.
+   The orange box fits the text (no empty gap inside it),
+   and the logo keeps its full shape, centered beside it ===== */
+.home-page-text {
+  padding: 36px;
+}
+
+.home-page-text h3 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.home-page-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+.home-page-text a {
+  font-size: 20px;
+  padding: 14px 32px;
+}
+
+/* Mirror boxes: the logo sits in a framed box that is always
+   the same width and height as the orange text box */
+.logo-pic,
+.home-page-text {
+  flex: 1 1 0;      /* both boxes share the row equally */
+  min-width: 0;
+}
+
+.logo-pic {
+  --logo-frame: #1b2a5e;
+  background-color: var(--logo-frame);
+  border-radius: 12px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-pic img {
+  height: auto;          /* was 100%: that stretched and cropped the logo */
+  object-fit: contain;
+}
+
+/* core value card titles: same font, a little bigger so it's easier to read */
+.core-values h3 {
+  font-size: 30px;
+}
+
+@media (max-width: 800px) {
+  .home-page-text h3 {
+    font-size: 28px;
+  }
+
+  .home-page-text p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}
+
+/* small laptops (1100-1199px): the nav sits beside the title here,
+   so the title shrinks a little to keep it from overlapping "Application" */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .header-branding h1 {
+    font-size: 36px;
+  }
+}
+
+/* ===== Nav as stepping stones (laptops and bigger):
+   Home on top, About in the middle, Application at the bottom,
+   each one stepped a little further to the right ===== */
+@media (min-width: 1100px) {
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;  /* line links up on the left so the steps show */
+    gap: 22px;
+  }
+
+  /* taller header so the steeper steps fit */
+  .header-branding {
+    min-height: 190px;
+  }
+
+  .nav-menu li:nth-child(2) {
+    margin-left: 40px;
+  }
+
+  .nav-menu li:nth-child(3) {
+    margin-left: 80px;
+  }
+
+
+  .link {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--orange);
+    -webkit-text-stroke: 0.75px #ffffff;
+    paint-order: stroke fill;
+  }
+}
+
+/* ===== About page: founder photo beside My Story, bigger story text ===== */
+.story-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;  /* photo column | story column */
+  gap: 40px;
+  align-items: start;
+}
+
+.founder-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 6px solid var(--orange);
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(42, 20, 84, 0.25);
+}
+
+.story-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 70ch;   /* shorter lines are easier to read */
+}
+
+/* phones and small tablets: photo on top, centered */
+@media (max-width: 800px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .founder-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .story-text p {
+    font-size: 17px;
+  }
+}
+
