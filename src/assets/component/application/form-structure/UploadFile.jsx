@@ -25,4 +25,3 @@ const UploadFile = ({ handleChange, fileUpload, setFileUpload, error }) => {
 };
 
 export default UploadFile;
-
