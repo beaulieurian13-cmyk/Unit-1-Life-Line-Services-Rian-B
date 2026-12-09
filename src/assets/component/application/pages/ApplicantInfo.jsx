@@ -1,4 +1,3 @@
-import InputErrorMessage from "../form-structure/InputErrorMessage";
 import FormSection from "../form-structure/styling/FormSection";
 
 import Input from "../form-structure/type/Input";
@@ -12,7 +11,7 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
         title= "Applicant Information"
         classes="input"
         >
-        <p>Please fill out the following information: </p>
+        <p>Please fill out the following information. Fields marked <span className="required">*</span> are required.</p>
         
         <Input
           id="firstName"
@@ -21,11 +20,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.firstName}
           required={true}
           handleChange={handleChange}
+          error={fieldErrors.firstName}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.firstName} 
-         msg={fieldErrors.firstName}
-         />
         
         <Input
           id="lastName"
@@ -34,11 +30,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.lastName}
           required
           handleChange={handleChange}
+          error={fieldErrors.lastName}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.lastName} 
-         msg={fieldErrors.lastName}
-         />
         <Input
           id="preferredName"
           label="Preferred Name"
@@ -53,11 +46,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.phone}
           required
           handleChange={handleChange}
+          error={fieldErrors.phone}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.phone} 
-         msg={fieldErrors.phone}
-         />
         <Input
           id="email"
           label="Email"
@@ -65,11 +55,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.email}
           required
           handleChange={handleChange}
+          error={fieldErrors.email}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.email} 
-         msg={fieldErrors.email}
-         />
         <Input
           id="address"
           label="Street Address"
@@ -77,11 +64,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.address}
           required
           handleChange={handleChange}
+          error={fieldErrors.address}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.address} 
-         msg={fieldErrors.address}
-         />
         <Input
           id="city"
           label="City"
@@ -89,11 +73,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.city}
           required
           handleChange={handleChange}
+          error={fieldErrors.city}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.city} 
-         msg={fieldErrors.city}
-         />
         <Input
           id="state"
           label="State"
@@ -101,11 +82,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.state}
           required
           handleChange={handleChange}
+          error={fieldErrors.state}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.state} 
-         msg={fieldErrors.state}
-         />
         <Input
           id="zipCode"
           label="Zip Code"
@@ -113,11 +91,8 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.zipCode}
           required
           handleChange={handleChange}
+          error={fieldErrors.zipCode}
         />
-        <InputErrorMessage 
-         hasError={!!fieldErrors.zipCode} 
-         msg={fieldErrors.zipCode}
-         />
       </FormSection>
     </div>
   );
